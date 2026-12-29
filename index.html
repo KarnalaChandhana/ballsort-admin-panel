@@ -7,15 +7,15 @@
   <style>
     :root {
       --bg: #12101e;
-      --bg-gradient: radial-gradient(circle at top right, #231845 0%, #12101e 55%);
+      --bg-gradient: radial-gradient(circle at top right, #24164a 0%, #12101e 58%);
       --surface: #1e1b2e;
-      --surface-soft: rgba(30, 27, 46, 0.85);
+      --surface-soft: rgba(30, 27, 46, 0.9);
       --primary: #7b3fe4;
       --primary-light: #a855f7;
       --accent: #f4b400;
       --text: #ffffff;
       --text-muted: #a9a4bd;
-      --border: rgba(168, 85, 247, 0.25);
+      --border: rgba(168, 85, 247, 0.28);
       --danger: #ef4444;
       --success: #10b981;
       --warning: #f59e0b;
@@ -41,7 +41,6 @@
       display: none !important;
     }
 
-    /* Auth Screen */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
@@ -114,7 +113,7 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: opacity 0.15s ease;
     }
 
     .btn:disabled {
@@ -189,7 +188,6 @@
       word-break: break-word;
     }
 
-    /* App Shell */
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -219,6 +217,7 @@
       margin: 2px 0 0;
       font-size: 13px;
       color: var(--text-muted);
+      word-break: break-word;
     }
 
     .header-right {
@@ -250,6 +249,12 @@
 
     .notice-banner strong {
       color: #ffffff;
+    }
+
+    .notice-banner code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1px 5px;
+      border-radius: 5px;
     }
 
     .panel-card {
@@ -312,7 +317,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px;
+      min-width: 780px;
     }
 
     th,
@@ -408,7 +413,6 @@
   </style>
 </head>
 <body>
-  <!-- Admin Sign-In Screen -->
   <section id="authScreen" class="auth-wrapper">
     <div class="auth-card">
       <h1 class="brand-title">BallSort and Earn Money</h1>
@@ -438,12 +442,11 @@
     </div>
   </section>
 
-  <!-- Admin Dashboard Screen -->
   <main id="appScreen" class="container hidden">
     <header class="header-card">
       <div class="header-left">
         <h1>BallSort and Earn Money — Redemption Requests</h1>
-        <p>Firebase Project: gen-lang-client-0323480520 • Database: ai-studio-android-ballsort-ddcd9508-44c6-422a-b705-b78a77bd8bf0</p>
+        <p>Project: gen-lang-client-0323480520 • Database: ai-studio-android-ballsort-ddcd9508-44c6-422a-b705-b78a77bd8bf0</p>
       </div>
       <div class="header-right">
         <span id="adminBadge" class="admin-pill">Verified Admin</span>
@@ -452,9 +455,9 @@
     </header>
 
     <section class="notice-banner" aria-live="polite">
-      <strong>Spark Read-Only Mode Active:</strong>
-      Signed-in access is verified against <code>admin_users/{uid}</code> and requests are loaded directly from Firestore <code>redemption_requests</code>.
-      <strong>Approve</strong>, <strong>Reject</strong>, and <strong>Mark as Paid</strong> remain disabled until trusted Cloud Functions are deployed—browser JavaScript never modifies wallet balances or redemption status directly.
+      <strong>Spark Read-Only Mode:</strong>
+      Signed-in access is verified against <code>admin_users/{uid}</code> and requests are loaded from Firestore <code>redemption_requests</code>.
+      <strong>Approve</strong>, <strong>Reject</strong>, and <strong>Mark as Paid</strong> remain disabled until trusted Cloud Functions are deployed.
     </section>
 
     <section class="panel-card">
@@ -520,7 +523,6 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Existing Firebase Web App configuration
     const firebaseConfig = {
       apiKey: "AIzaSyAk_Y3MY7rnZfMEnZKKI216ds463cUVutY",
       authDomain: "gen-lang-client-0323480520.firebaseapp.com",
@@ -531,8 +533,6 @@
     };
 
     const FIRESTORE_DATABASE_ID = "ai-studio-android-ballsort-ddcd9508-44c6-422a-b705-b78a77bd8bf0";
-
-    // Spark-safe read-only flag: write actions remain disabled until Cloud Functions are deployed.
     const CLOUD_FUNCTIONS_ENABLED = false;
 
     const app = initializeApp(firebaseConfig);
@@ -620,7 +620,11 @@
       const requestedAmountInr = Number(
         data.requestedAmountInr !== undefined ? data.requestedAmountInr : (data.requestedAmount || 0)
       );
-      const createdMs = toMillis(data.createdAt) || toMillis(data.submittedAtEpochMs) || toMillis(data.updatedAt) || toMillis(data.updatedAtEpochMs);
+      const createdMs =
+        toMillis(data.createdAt) ||
+        toMillis(data.submittedAtEpochMs) ||
+        toMillis(data.updatedAt) ||
+        toMillis(data.updatedAtEpochMs);
 
       return {
         requestId: data.requestId || docId,
@@ -677,7 +681,7 @@
       btn.disabled = !CLOUD_FUNCTIONS_ENABLED;
       btn.title = "Disabled in Spark read-only mode until Cloud Functions are deployed.";
       btn.addEventListener("click", () => {
-        alert("Disabled in Spark read-only mode. Deploy trusted Firebase Cloud Functions to perform status updates and refunds safely.");
+        alert("Disabled in Spark read-only mode until Cloud Functions are deployed.");
       });
       return btn;
     }
@@ -700,20 +704,16 @@
       rows.forEach((req) => {
         const tr = document.createElement("tr");
 
-        // 1. Firebase UID
         const tdUid = document.createElement("td");
         tdUid.className = "mono";
         tdUid.textContent = req.userId || "—";
 
-        // 2. Requested Coins
         const tdCoins = document.createElement("td");
         tdCoins.textContent = `${req.requestedCoins.toLocaleString()} Coins`;
 
-        // 3. Amount (INR)
         const tdAmount = document.createElement("td");
         tdAmount.textContent = `₹${req.requestedAmountInr.toLocaleString()}`;
 
-        // 4. UPI ID
         const tdUpi = document.createElement("td");
         const upiWrap = document.createElement("div");
         upiWrap.className = "inline-copy";
@@ -731,18 +731,15 @@
         }
         tdUpi.appendChild(upiWrap);
 
-        // 5. Request Date
         const tdDate = document.createElement("td");
         tdDate.textContent = formatDate(req.createdMs);
 
-        // 6. Status
         const tdStatus = document.createElement("td");
         const badge = document.createElement("span");
         badge.className = `badge badge-${req.status.toLowerCase()}`;
         badge.textContent = req.status;
         tdStatus.appendChild(badge);
 
-        // 7. Disabled Actions (Spark-safe read-only)
         const tdActions = document.createElement("td");
         const actionRow = document.createElement("div");
         actionRow.className = "action-row";
@@ -760,7 +757,6 @@
         }
 
         tdActions.appendChild(actionRow);
-
         tr.append(tdUid, tdCoins, tdAmount, tdUpi, tdDate, tdStatus, tdActions);
         el.requestsBody.appendChild(tr);
       });
