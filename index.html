@@ -3,25 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BallSort and Earn Money — Admin Panel</title>
+  <title>BallSort Admin — BallSort and Earn Money</title>
   <style>
     :root {
-      --bg-deep: #0b0718;
-      --bg-radial: radial-gradient(circle at 15% 0%, #2b165e 0%, #140c2c 45%, #0b0718 100%);
-      --surface: rgba(25, 17, 49, 0.92);
-      --surface-elevated: rgba(36, 24, 70, 0.96);
-      --primary: #7c3aed;
-      --primary-bright: #a855f7;
-      --blue-accent: #3b82f6;
-      --gold: #f4b400;
-      --text: #f8f6ff;
-      --text-muted: #aca3ca;
-      --border: rgba(168, 85, 247, 0.3);
-      --border-blue: rgba(59, 130, 246, 0.35);
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --radius: 16px;
+      --bg: #12101E;
+      --surface: #1E1B2E;
+      --primary: #7B3FE4;
+      --accent: #F4B400;
+      --text: #FFFFFF;
+      --text-muted: #A09DB0;
+      --danger: #F44336;
+      --success: #00BFA5;
+      --warning: #FF9800;
+      --info: #3B82F6;
     }
 
     * {
@@ -30,12 +24,10 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      background: var(--bg-radial);
-      background-color: var(--bg-deep);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      min-height: 100vh;
     }
 
     .hidden {
@@ -43,279 +35,169 @@
     }
 
     /* Auth Screen */
-    .auth-shell {
-      min-height: 100vh;
+    #auth-screen {
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      min-height: 100vh;
       padding: 20px;
     }
 
     .auth-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 360px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 30px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 26px;
     }
 
-    .brand-mark {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary-bright), var(--blue-accent));
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
-    }
-
-    .auth-title {
-      margin: 0 0 4px;
+    .auth-card h2 {
+      margin: 0 0 6px;
       text-align: center;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--gold);
+      color: var(--accent);
     }
 
-    .auth-subtitle {
-      margin: 0 0 22px;
+    .auth-sub {
+      margin: 0 0 18px;
       text-align: center;
       font-size: 13px;
       color: var(--text-muted);
     }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    input[type="email"],
-    input[type="password"],
-    input[type="search"] {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      background: rgba(10, 7, 22, 0.72);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    input:focus {
-      border-color: var(--blue-accent);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary-bright), var(--blue-accent));
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.16);
-      color: var(--text);
-    }
-
-    .btn-approve {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-    }
-
-    .btn-reject {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      color: #ffffff;
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .divider {
+    /* App Layout */
+    #app-screen {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 16px 0;
-      font-size: 12px;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    #sidebar {
+      width: 250px;
+      flex-shrink: 0;
+      background: rgba(30, 27, 46, 0.94);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 6px;
+      color: var(--accent);
+      padding: 0 16px;
+    }
+
+    .brand-admin-email {
+      font-size: 11px;
       color: var(--text-muted);
+      text-align: center;
+      padding: 0 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+      word-break: break-all;
     }
 
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.12);
+    .nav-item {
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: all 0.25s;
+      border-left: 4px solid transparent;
+      font-size: 14px;
+      color: var(--text);
+      user-select: none;
     }
 
-    /* Alerts & Feedback */
-    .alert {
-      margin-top: 14px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      word-break: break-word;
+    .nav-item:hover,
+    .nav-item.active {
+      background: rgba(123, 63, 228, 0.2);
+      border-left: 4px solid var(--primary);
+      color: #c4a7ff;
     }
 
-    .alert-error {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+    .nav-logout {
+      margin-top: auto;
+      color: var(--danger);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .alert-success {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
+    #main-content {
+      flex-grow: 1;
+      padding: 28px;
+      overflow-y: auto;
+      min-width: 0;
     }
 
-    /* Dashboard Container */
-    .dashboard {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 24px 18px 52px;
-    }
-
-    .header-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      margin-bottom: 18px;
+    .page-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .header-brand .brand-mark {
+    .page-header h2 {
       margin: 0;
-      width: 44px;
-      height: 44px;
-      font-size: 20px;
-      flex-shrink: 0;
     }
 
-    .header-brand h1 {
-      margin: 0;
-      font-size: 20px;
-      color: var(--gold);
-    }
-
-    .header-brand p {
-      margin: 2px 0 0;
+    .db-chip {
       font-size: 12px;
       color: var(--text-muted);
-      word-break: break-word;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .admin-pill {
-      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid var(--border-blue);
-      color: #bfdbfe;
-      font-size: 12px;
-      font-weight: 600;
+      padding: 5px 12px;
     }
 
-    /* Summary Cards */
-    .stats-grid {
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
     .stat-card {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.25), rgba(37, 99, 235, 0.18));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .stat-value {
-      margin-top: 6px;
-      font-size: 26px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    /* Main Panel */
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--primary), #5B2FC2);
+      border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .stat-card.success-grad {
+      background: linear-gradient(135deg, var(--success), #00897B);
+    }
+
+    .stat-card.accent-grad {
+      background: linear-gradient(135deg, var(--accent), #FF9800);
+      color: #12101E;
+    }
+
+    .stat-card.info-grad {
+      background: linear-gradient(135deg, var(--info), #1D4ED8);
+    }
+
+    .stat-card h3 {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .stat-card .value {
+      font-size: 30px;
+      font-weight: bold;
+      margin-top: 8px;
     }
 
     .toolbar {
@@ -327,104 +209,52 @@
       margin-bottom: 16px;
     }
 
-    .filter-group {
+    .filter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .filter-btn.active {
-      background: linear-gradient(135deg, var(--primary-bright), var(--blue-accent));
-      border-color: transparent;
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
       color: #ffffff;
     }
 
-    .search-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 240px;
-    }
-
-    .search-group input[type="search"] {
-      max-width: 320px;
-    }
-
-    .feedback-slot {
-      margin-bottom: 14px;
-    }
-
-    .loading-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid var(--border-blue);
-      color: #bfdbfe;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Table */
-    .table-wrap {
+    .table-scroll {
       overflow-x: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1040px;
     }
 
     th,
     td {
       text-align: left;
       padding: 12px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 13px;
       vertical-align: middle;
     }
 
     th {
       color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    tbody tr:hover {
-      background: rgba(124, 58, 237, 0.09);
     }
 
     .mono {
@@ -433,107 +263,188 @@
       word-break: break-all;
     }
 
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.danger {
+      background: var(--danger);
+    }
+
+    button.success {
+      background: var(--success);
+    }
+
+    button.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-inline {
+      max-width: 280px;
+      margin-bottom: 0 !important;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
     .badge {
       display: inline-block;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 12px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: bold;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
 
-    .badge-pending {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.45);
+    .badge.pending {
+      background: var(--warning);
+      color: #12101E;
     }
 
-    .badge-approved {
-      background: rgba(59, 130, 246, 0.18);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.45);
+    .badge.approved {
+      background: var(--success);
+      color: #FFFFFF;
     }
 
-    .badge-rejected {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+    .badge.rejected {
+      background: var(--danger);
+      color: #FFFFFF;
     }
 
-    .action-row {
+    .badge.neutral {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93C5FD;
+    }
+
+    .action-btns {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
     }
 
-    .status-note {
-      font-size: 12px;
-      color: var(--text-muted);
+    .feedback-banner {
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      word-break: break-word;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--text-muted);
+    .feedback-banner.success {
+      background: rgba(0, 191, 165, 0.16);
+      border: 1px solid rgba(0, 191, 165, 0.45);
+      color: #80CBC4;
     }
 
-    .empty-state h3 {
-      margin: 0 0 6px;
-      color: var(--text);
-      font-size: 16px;
+    .feedback-banner.error {
+      background: rgba(244, 67, 54, 0.16);
+      border: 1px solid rgba(244, 67, 54, 0.45);
+      color: #EF9A9A;
+    }
+
+    .loading-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(123, 63, 228, 0.16);
+      border: 1px solid rgba(123, 63, 228, 0.4);
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     /* Confirmation Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 3, 12, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 999;
     }
 
-    .modal-card {
+    .modal-box {
       width: 100%;
-      max-width: 460px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .modal-card h2 {
+    .modal-box h3 {
       margin: 0 0 8px;
-      font-size: 18px;
-      color: #ffffff;
+      color: var(--accent);
     }
 
-    .modal-card p {
+    .modal-box p {
       margin: 0 0 14px;
       font-size: 13px;
       color: var(--text-muted);
     }
 
-    .modal-summary {
-      background: rgba(10, 7, 22, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .modal-meta {
+      background: rgba(0, 0, 0, 0.25);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 18px;
       font-size: 13px;
     }
 
-    .modal-summary div {
+    .modal-meta div {
       margin-bottom: 4px;
-    }
-
-    .modal-summary div:last-child {
-      margin-bottom: 0;
     }
 
     .modal-actions {
@@ -542,151 +453,282 @@
       gap: 10px;
     }
 
-    @media (max-width: 640px) {
-      .search-group {
-        justify-content: stretch;
+    @media (max-width: 820px) {
+      #app-screen {
+        flex-direction: column;
       }
-      .search-group input[type="search"] {
-        max-width: none;
+      #sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 10px;
+      }
+      #main-content {
+        padding: 18px;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Admin Sign-In Screen -->
-  <section id="authScreen" class="auth-shell">
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="auth-screen">
     <div class="auth-card">
-      <div class="brand-mark">₹</div>
-      <h1 class="auth-title">BallSort and Earn Money</h1>
-      <p class="auth-subtitle">Authorized Admin Sign In</p>
+      <h2>BallSort Admin</h2>
+      <p class="auth-sub">BallSort and Earn Money • Authorized Admins Only</p>
 
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="emailInput">Admin Email</label>
-          <input type="email" id="emailInput" placeholder="admin@example.com" required />
-        </div>
-        <div class="form-group">
-          <label for="passwordInput">Password</label>
-          <input type="password" id="passwordInput" placeholder="Enter password" required />
-        </div>
-        <button type="submit" id="emailLoginBtn" class="btn btn-primary btn-full">
-          Sign In with Email
-        </button>
+      <form id="login-form">
+        <input type="email" id="email" placeholder="Admin Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit" id="login-btn" style="width: 100%;">Sign In with Email</button>
       </form>
 
-      <div class="divider">or</div>
-
-      <button type="button" id="googleLoginBtn" class="btn btn-ghost btn-full">
+      <button
+        type="button"
+        id="google-login-btn"
+        class="secondary"
+        style="width: 100%; margin-top: 10px;"
+      >
         Continue with Google
       </button>
 
-      <div id="authLoading" class="loading-bar hidden" style="margin-top: 14px; margin-bottom: 0;">
+      <div id="auth-loading" class="loading-strip hidden" style="margin-top: 14px; margin-bottom: 0;">
         <span class="spinner"></span>
-        <span id="authLoadingText">Verifying admin access...</span>
+        <span id="auth-loading-text">Verifying admin access...</span>
       </div>
 
-      <div id="authError" class="alert alert-error hidden" role="alert"></div>
+      <p id="auth-error" style="color: var(--danger); text-align: center; margin-top: 12px; font-size: 13px;"></p>
     </div>
-  </section>
+  </div>
 
-  <!-- Admin Dashboard Screen -->
-  <main id="appScreen" class="dashboard hidden">
-    <header class="header-card">
-      <div class="header-brand">
-        <div class="brand-mark">₹</div>
-        <div>
-          <h1>BallSort and Earn Money — Admin Panel</h1>
-          <p>Project: gen-lang-client-0323480520 • Database: ai-studio-android-ballsort-ddcd9508-44c6-422a-b705-b78a77bd8bf0</p>
-        </div>
-      </div>
-      <div class="header-controls">
-        <span id="adminBadge" class="admin-pill">Verified Admin</span>
-        <button type="button" id="signOutBtn" class="btn btn-ghost btn-sm">Sign Out</button>
-      </div>
-    </header>
+  <!-- ADMIN APP SCREEN -->
+  <div id="app-screen" class="hidden">
+    <div id="sidebar">
+      <div class="brand">BallSort Admin</div>
+      <div class="brand-admin-email" id="admin-email-label">Verified Admin</div>
 
-    <section class="stats-grid" aria-label="Redemption summary">
-      <div class="stat-card">
-        <div class="stat-label">Total Requests</div>
-        <div class="stat-value" id="statTotal">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Pending</div>
-        <div class="stat-value" id="statPending">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Approved</div>
-        <div class="stat-value" id="statApproved">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Rejected</div>
-        <div class="stat-value" id="statRejected">0</div>
-      </div>
-    </section>
+      <div class="nav-item active" data-tab="dashboard">Dashboard</div>
+      <div class="nav-item" data-tab="users">Users &amp; Status</div>
+      <div class="nav-item" data-tab="withdrawals">Withdrawals</div>
+      <div class="nav-item" data-tab="referrals">Referrals</div>
+      <div class="nav-item" data-tab="transactions">Coin Ledger</div>
+      <div class="nav-item" data-tab="notifications">Notifications &amp; Logs</div>
 
-    <section class="panel-card">
-      <div class="toolbar">
-        <div class="filter-group" role="group" aria-label="Filter by status">
-          <button type="button" class="filter-btn active" data-filter="ALL">All</button>
-          <button type="button" class="filter-btn" data-filter="PENDING">Pending</button>
-          <button type="button" class="filter-btn" data-filter="APPROVED">Approved</button>
-          <button type="button" class="filter-btn" data-filter="REJECTED">Rejected</button>
-        </div>
+      <div class="nav-item nav-logout" id="logout-btn">Logout</div>
+    </div>
 
-        <div class="search-group">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Search Request ID, User ID, Name, Email, UPI..."
-            aria-label="Search redemption requests"
-          />
-          <button type="button" id="refreshBtn" class="btn btn-ghost btn-sm">Refresh</button>
-        </div>
+    <div id="main-content">
+      <div class="page-header">
+        <h2 id="section-title">Dashboard Overview</h2>
+        <span class="db-chip">DB: ai-studio-android-ballsort-ddcd9508-44c6-422a-b705-b78a77bd8bf0</span>
       </div>
 
-      <div id="actionFeedback" class="feedback-slot hidden" role="status"></div>
-
-      <div id="loadingIndicator" class="loading-bar hidden">
+      <div id="global-feedback" class="feedback-banner hidden" role="status"></div>
+      <div id="global-loading" class="loading-strip hidden">
         <span class="spinner"></span>
-        <span id="loadingText">Loading redemption requests...</span>
+        <span id="global-loading-text">Loading Firestore data...</span>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Request ID</th>
-              <th>User ID</th>
-              <th>User Name</th>
-              <th>User Email</th>
-              <th>Requested Amount</th>
-              <th>Deducted Coins</th>
-              <th>UPI ID</th>
-              <th>Request Date</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="requestsBody"></tbody>
-        </table>
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="section active">
+        <div class="grid-cards">
+          <div class="stat-card">
+            <h3>Total Users</h3>
+            <div class="value" id="stat-users">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Pending Withdrawals</h3>
+            <div class="value" id="stat-pending">0</div>
+          </div>
+          <div class="stat-card success-grad">
+            <h3>Approved Withdrawals</h3>
+            <div class="value" id="stat-approved">0</div>
+          </div>
+          <div class="stat-card accent-grad">
+            <h3>Approved Payouts (₹)</h3>
+            <div class="value" id="stat-money">0</div>
+          </div>
+          <div class="stat-card info-grad">
+            <h3>Total Referrals</h3>
+            <div class="value" id="stat-referrals">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <h3 style="margin: 0;">Recent Pending Withdrawals</h3>
+            <button type="button" id="goto-withdrawals-btn">Open Withdrawals</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>User ID</th>
+                  <th>UPI ID</th>
+                  <th>Coins</th>
+                  <th>Amount (₹)</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-pending-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
-      <div id="emptyState" class="empty-state hidden">
-        <h3 id="emptyTitle">No Redemption Requests</h3>
-        <p id="emptyMessage">No Pending, Approved, or Rejected requests found.</p>
+      <!-- USERS -->
+      <div id="users" class="section">
+        <div class="card">
+          <div class="toolbar">
+            <h3 style="margin: 0;">Registered Users</h3>
+            <input type="search" id="users-search" class="search-inline" placeholder="Search Email, Name, UID..." />
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Email / UID</th>
+                  <th>Display Name</th>
+                  <th>Level</th>
+                  <th>Wallet Balance</th>
+                  <th>Status</th>
+                  <th>Account Control</th>
+                </tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <!-- Confirmation Dialog Modal -->
-  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-    <div class="modal-card">
-      <h2 id="confirmTitle">Confirm Action</h2>
-      <p id="confirmDescription"></p>
-      <div id="confirmSummary" class="modal-summary"></div>
+      <!-- WITHDRAWALS -->
+      <div id="withdrawals" class="section">
+        <div class="card">
+          <div class="toolbar">
+            <div class="filter-pills" id="withdrawal-filters">
+              <button type="button" class="filter-pill active" data-filter="ALL">All</button>
+              <button type="button" class="filter-pill" data-filter="PENDING">Pending</button>
+              <button type="button" class="filter-pill" data-filter="APPROVED">Approved</button>
+              <button type="button" class="filter-pill" data-filter="REJECTED">Rejected</button>
+            </div>
+            <input type="search" id="withdrawals-search" class="search-inline" placeholder="Search Request ID, UID, Email, UPI..." />
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>User ID</th>
+                  <th>User Name</th>
+                  <th>User Email</th>
+                  <th>Requested Amount</th>
+                  <th>Deducted Coins</th>
+                  <th>UPI ID</th>
+                  <th>Request Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="withdrawals-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REFERRALS -->
+      <div id="referrals" class="section">
+        <div class="card">
+          <h3 style="margin-top: 0;">Refer &amp; Earn Records</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Referral ID</th>
+                  <th>Referrer UID</th>
+                  <th>Friend UID</th>
+                  <th>Code</th>
+                  <th>Qualifying Coins</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="referrals-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COIN LEDGER -->
+      <div id="transactions" class="section">
+        <div class="card">
+          <h3 style="margin-top: 0;">Recent Coin Transactions (Read-Only Ledger)</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>User ID</th>
+                  <th>Source</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS & AUDIT LOGS -->
+      <div id="notifications" class="section">
+        <div class="card">
+          <h3 style="margin-top: 0;">Recent In-App Notifications (Read-Only)</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Title</th>
+                  <th>Message</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="notifs-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0;">Admin Activity Logs (Read-Only)</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Actor UID</th>
+                  <th>Action</th>
+                  <th>Target</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="audit-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <p id="confirm-desc"></p>
+      <div id="confirm-meta" class="modal-meta"></div>
       <div class="modal-actions">
-        <button type="button" id="confirmCancelBtn" class="btn btn-ghost">Cancel</button>
-        <button type="button" id="confirmProceedBtn" class="btn btn-primary">Confirm</button>
+        <button type="button" id="confirm-cancel-btn" class="secondary">Cancel</button>
+        <button type="button" id="confirm-ok-btn">Confirm</button>
       </div>
     </div>
   </div>
@@ -707,6 +749,7 @@
       doc,
       getDoc,
       onSnapshot,
+      updateDoc,
       runTransaction,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -729,113 +772,106 @@
     const state = {
       currentUser: null,
       isVerifiedAdmin: false,
-      requests: [],
-      userLookupCache: new Map(),
-      activeFilter: "ALL",
-      searchQuery: "",
-      busyRequestIds: new Set(),
-      unsubscribeRequests: null,
-      pendingConfirmation: null
+      unsubscribers: [],
+      users: [],
+      profilesMap: new Map(),
+      walletsMap: new Map(),
+      withdrawals: [],
+      referrals: [],
+      transactions: [],
+      notifications: [],
+      auditLogs: [],
+      withdrawalFilter: "ALL",
+      withdrawalSearch: "",
+      userSearch: "",
+      busyIds: new Set(),
+      pendingConfirm: null
+    };
+
+    const SECTION_TITLES = {
+      dashboard: "Dashboard Overview",
+      users: "Users & Account Status",
+      withdrawals: "Redemption Requests",
+      referrals: "Referral Tracking",
+      transactions: "Coin Transaction Ledger",
+      notifications: "Notifications & Admin Logs"
     };
 
     const el = {
-      authScreen: document.getElementById("authScreen"),
-      appScreen: document.getElementById("appScreen"),
-      loginForm: document.getElementById("loginForm"),
-      emailInput: document.getElementById("emailInput"),
-      passwordInput: document.getElementById("passwordInput"),
-      emailLoginBtn: document.getElementById("emailLoginBtn"),
-      googleLoginBtn: document.getElementById("googleLoginBtn"),
-      authLoading: document.getElementById("authLoading"),
-      authLoadingText: document.getElementById("authLoadingText"),
-      authError: document.getElementById("authError"),
-      adminBadge: document.getElementById("adminBadge"),
-      signOutBtn: document.getElementById("signOutBtn"),
-      statTotal: document.getElementById("statTotal"),
-      statPending: document.getElementById("statPending"),
-      statApproved: document.getElementById("statApproved"),
-      statRejected: document.getElementById("statRejected"),
-      searchInput: document.getElementById("searchInput"),
-      refreshBtn: document.getElementById("refreshBtn"),
-      actionFeedback: document.getElementById("actionFeedback"),
-      loadingIndicator: document.getElementById("loadingIndicator"),
-      loadingText: document.getElementById("loadingText"),
-      requestsBody: document.getElementById("requestsBody"),
-      emptyState: document.getElementById("emptyState"),
-      emptyTitle: document.getElementById("emptyTitle"),
-      emptyMessage: document.getElementById("emptyMessage"),
-      confirmModal: document.getElementById("confirmModal"),
-      confirmTitle: document.getElementById("confirmTitle"),
-      confirmDescription: document.getElementById("confirmDescription"),
-      confirmSummary: document.getElementById("confirmSummary"),
-      confirmCancelBtn: document.getElementById("confirmCancelBtn"),
-      confirmProceedBtn: document.getElementById("confirmProceedBtn")
+      authScreen: document.getElementById("auth-screen"),
+      appScreen: document.getElementById("app-screen"),
+      loginForm: document.getElementById("login-form"),
+      email: document.getElementById("email"),
+      password: document.getElementById("password"),
+      loginBtn: document.getElementById("login-btn"),
+      googleLoginBtn: document.getElementById("google-login-btn"),
+      authLoading: document.getElementById("auth-loading"),
+      authLoadingText: document.getElementById("auth-loading-text"),
+      authError: document.getElementById("auth-error"),
+      adminEmailLabel: document.getElementById("admin-email-label"),
+      logoutBtn: document.getElementById("logout-btn"),
+      sectionTitle: document.getElementById("section-title"),
+      globalFeedback: document.getElementById("global-feedback"),
+      globalLoading: document.getElementById("global-loading"),
+      globalLoadingText: document.getElementById("global-loading-text"),
+      statUsers: document.getElementById("stat-users"),
+      statPending: document.getElementById("stat-pending"),
+      statApproved: document.getElementById("stat-approved"),
+      statMoney: document.getElementById("stat-money"),
+      statReferrals: document.getElementById("stat-referrals"),
+      dashboardPendingBody: document.getElementById("dashboard-pending-body"),
+      usersSearch: document.getElementById("users-search"),
+      usersBody: document.getElementById("users-body"),
+      withdrawalsSearch: document.getElementById("withdrawals-search"),
+      withdrawalsBody: document.getElementById("withdrawals-body"),
+      referralsBody: document.getElementById("referrals-body"),
+      transactionsBody: document.getElementById("transactions-body"),
+      notifsBody: document.getElementById("notifs-body"),
+      auditBody: document.getElementById("audit-body"),
+      gotoWithdrawalsBtn: document.getElementById("goto-withdrawals-btn"),
+      confirmModal: document.getElementById("confirm-modal"),
+      confirmTitle: document.getElementById("confirm-title"),
+      confirmDesc: document.getElementById("confirm-desc"),
+      confirmMeta: document.getElementById("confirm-meta"),
+      confirmCancelBtn: document.getElementById("confirm-cancel-btn"),
+      confirmOkBtn: document.getElementById("confirm-ok-btn")
     };
 
-    function setAuthLoading(active, text = "Signing in...") {
+    function setAuthBusy(busy, text = "Verifying...") {
       el.authLoadingText.textContent = text;
-      el.authLoading.classList.toggle("hidden", !active);
-      el.emailLoginBtn.disabled = active;
-      el.googleLoginBtn.disabled = active;
-    }
-
-    function showAuthError(message) {
-      el.authError.textContent = message;
-      el.authError.classList.remove("hidden");
-    }
-
-    function clearAuthError() {
-      el.authError.textContent = "";
-      el.authError.classList.add("hidden");
-    }
-
-    function setDashboardLoading(active, text = "Loading redemption requests...") {
-      el.loadingText.textContent = text;
-      el.loadingIndicator.classList.toggle("hidden", !active);
+      el.authLoading.classList.toggle("hidden", !busy);
+      el.loginBtn.disabled = busy;
+      el.googleLoginBtn.disabled = busy;
     }
 
     function showFeedback(message, type = "success") {
-      el.actionFeedback.innerHTML = "";
-      const box = document.createElement("div");
-      box.className = `alert ${type === "error" ? "alert-error" : "alert-success"}`;
-      box.style.marginTop = "0";
-      box.textContent = message;
-      el.actionFeedback.appendChild(box);
-      el.actionFeedback.classList.remove("hidden");
+      el.globalFeedback.textContent = message;
+      el.globalFeedback.className = `feedback-banner ${type}`;
+      el.globalFeedback.classList.remove("hidden");
     }
 
     function clearFeedback() {
-      el.actionFeedback.innerHTML = "";
-      el.actionFeedback.classList.add("hidden");
+      el.globalFeedback.textContent = "";
+      el.globalFeedback.classList.add("hidden");
     }
 
-    function stopRequestsListener() {
-      if (typeof state.unsubscribeRequests === "function") {
-        state.unsubscribeRequests();
-        state.unsubscribeRequests = null;
-      }
+    function setGlobalLoading(active, text = "Processing...") {
+      el.globalLoadingText.textContent = text;
+      el.globalLoading.classList.toggle("hidden", !active);
     }
 
-    function normalizeStatus(rawStatus) {
-      const s = String(rawStatus || "").trim().toUpperCase();
-      if (s === "APPROVED") return "APPROVED";
-      if (s === "REJECTED") return "REJECTED";
-      if (s === "PENDING") return "PENDING";
-      return "OTHER";
+    function clearListeners() {
+      state.unsubscribers.forEach((u) => {
+        if (typeof u === "function") u();
+      });
+      state.unsubscribers = [];
     }
 
-    function formatStatusLabel(status) {
-      if (status === "APPROVED") return "Approved";
-      if (status === "REJECTED") return "Rejected";
-      if (status === "PENDING") return "Pending";
-      return status;
-    }
-
-    function toMillis(value) {
-      if (!value) return 0;
-      if (typeof value.toMillis === "function") return value.toMillis();
-      if (typeof value.seconds === "number") return value.seconds * 1000;
-      if (typeof value === "number") return value;
+    function toMillis(ts) {
+      if (!ts) return 0;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (typeof ts.seconds === "number") return ts.seconds * 1000;
+      if (typeof ts === "number") return ts;
       return 0;
     }
 
@@ -854,6 +890,14 @@
       }
     }
 
+    function normalizeWithdrawalStatus(raw) {
+      const s = String(raw || "").trim().toUpperCase();
+      if (s === "APPROVED") return "APPROVED";
+      if (s === "REJECTED") return "REJECTED";
+      if (s === "PENDING") return "PENDING";
+      return "OTHER";
+    }
+
     function extractDeductedCoins(data) {
       if (typeof data.deductedCoins === "number") return Math.trunc(data.deductedCoins);
       if (typeof data.requestedCoins === "number") return Math.trunc(data.requestedCoins);
@@ -867,283 +911,372 @@
       return Number(data.requestedAmountInr || data.requestedAmount || 0);
     }
 
-    function mapRequestDoc(docId, data) {
-      const createdMs =
-        toMillis(data.createdAt) ||
-        toMillis(data.submittedAtEpochMs) ||
-        toMillis(data.updatedAt) ||
-        toMillis(data.updatedAtEpochMs);
-
-      return {
-        docId,
-        requestId: String(data.requestId || docId),
-        userId: String(data.userId || ""),
-        userName: String(data.userDisplayName || data.userName || data.playerName || ""),
-        userEmail: String(data.userEmail || data.email || ""),
-        requestedAmountInr: extractAmountInr(data),
-        deductedCoins: extractDeductedCoins(data),
-        upiId: String(data.upiId || "—"),
-        createdMs,
-        status: normalizeStatus(data.status),
-        refunded: data.refunded === true
-      };
+    function switchTab(tabId) {
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item[data-tab]").forEach((n) => n.classList.remove("active"));
+      const sec = document.getElementById(tabId);
+      const nav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+      if (sec) sec.classList.add("active");
+      if (nav) nav.classList.add("active");
+      el.sectionTitle.textContent = SECTION_TITLES[tabId] || "Admin Panel";
     }
 
-    async function enrichMissingUserMetadata(items) {
-      const uidsToLookup = Array.from(
-        new Set(
-          items
-            .filter((item) => item.userId && (!item.userName || !item.userEmail) && !state.userLookupCache.has(item.userId))
-            .map((item) => item.userId)
-        )
-      );
+    function createCell(text, className = "") {
+      const td = document.createElement("td");
+      if (className) td.className = className;
+      td.textContent = text;
+      return td;
+    }
 
-      if (uidsToLookup.length > 0) {
-        await Promise.all(
-          uidsToLookup.map(async (uid) => {
-            try {
-              const [userSnap, profileSnap] = await Promise.all([
-                getDoc(doc(db, "users", uid)),
-                getDoc(doc(db, "user_profiles", uid))
-              ]);
-              const userData = userSnap.exists() ? userSnap.data() || {} : {};
-              const profileData = profileSnap.exists() ? profileSnap.data() || {} : {};
-              state.userLookupCache.set(uid, {
-                name: String(profileData.displayName || ""),
-                email: String(userData.email || "")
-              });
-            } catch (_) {
-              state.userLookupCache.set(uid, { name: "", email: "" });
-            }
-          })
-        );
+    function createEmptyRow(colSpan, text) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = colSpan;
+      td.style.textAlign = "center";
+      td.style.color = "var(--text-muted)";
+      td.textContent = text;
+      tr.appendChild(td);
+      return tr;
+    }
+
+    function renderDashboardAndWithdrawals() {
+      let pendingCount = 0;
+      let approvedCount = 0;
+      let approvedMoney = 0;
+
+      state.withdrawals.forEach((w) => {
+        if (w.status === "PENDING") pendingCount++;
+        if (w.status === "APPROVED") {
+          approvedCount++;
+          approvedMoney += Number(w.requestedAmountInr || 0);
+        }
+      });
+
+      el.statPending.textContent = String(pendingCount);
+      el.statApproved.textContent = String(approvedCount);
+      el.statMoney.textContent = approvedMoney.toLocaleString();
+
+      // Dashboard recent pending preview
+      el.dashboardPendingBody.innerHTML = "";
+      const pendingList = state.withdrawals.filter((w) => w.status === "PENDING").slice(0, 10);
+      if (pendingList.length === 0) {
+        el.dashboardPendingBody.appendChild(createEmptyRow(7, "No pending redemption requests."));
+      } else {
+        pendingList.forEach((w) => {
+          const tr = document.createElement("tr");
+          const tdStatus = document.createElement("td");
+          const badge = document.createElement("span");
+          badge.className = "badge pending";
+          badge.textContent = "Pending";
+          tdStatus.appendChild(badge);
+          tr.append(
+            createCell(w.requestId, "mono"),
+            createCell(w.userId || "—", "mono"),
+            createCell(w.upiId, "mono"),
+            createCell(`${w.deductedCoins.toLocaleString()} Coins`),
+            createCell(`₹${w.requestedAmountInr.toLocaleString()}`),
+            createCell(formatDate(w.createdMs)),
+            tdStatus
+          );
+          el.dashboardPendingBody.appendChild(tr);
+        });
       }
 
-      items.forEach((item) => {
-        const cached = state.userLookupCache.get(item.userId);
-        if (cached) {
-          if (!item.userName && cached.name) item.userName = cached.name;
-          if (!item.userEmail && cached.email) item.userEmail = cached.email;
-        }
-      });
-    }
-
-    function updateSummaryStats() {
-      let pending = 0;
-      let approved = 0;
-      let rejected = 0;
-      state.requests.forEach((req) => {
-        if (req.status === "PENDING") pending++;
-        else if (req.status === "APPROVED") approved++;
-        else if (req.status === "REJECTED") rejected++;
-      });
-      el.statTotal.textContent = String(state.requests.length);
-      el.statPending.textContent = String(pending);
-      el.statApproved.textContent = String(approved);
-      el.statRejected.textContent = String(rejected);
-    }
-
-    function getFilteredRequests() {
-      const q = state.searchQuery.trim().toLowerCase();
-      return state.requests.filter((req) => {
-        if (state.activeFilter !== "ALL" && req.status !== state.activeFilter) {
-          return false;
-        }
+      // Full Withdrawals table
+      el.withdrawalsBody.innerHTML = "";
+      const q = state.withdrawalSearch.trim().toLowerCase();
+      const filtered = state.withdrawals.filter((w) => {
+        if (state.withdrawalFilter !== "ALL" && w.status !== state.withdrawalFilter) return false;
         if (!q) return true;
+        const prof = state.profilesMap.get(w.userId);
+        const usr = state.users.find((u) => u.id === w.userId);
+        const name = w.userName || prof?.displayName || "";
+        const email = w.userEmail || usr?.email || "";
         return (
-          req.requestId.toLowerCase().includes(q) ||
-          req.docId.toLowerCase().includes(q) ||
-          req.userId.toLowerCase().includes(q) ||
-          req.userName.toLowerCase().includes(q) ||
-          req.userEmail.toLowerCase().includes(q) ||
-          req.upiId.toLowerCase().includes(q)
+          w.requestId.toLowerCase().includes(q) ||
+          w.userId.toLowerCase().includes(q) ||
+          name.toLowerCase().includes(q) ||
+          email.toLowerCase().includes(q) ||
+          w.upiId.toLowerCase().includes(q)
         );
       });
-    }
 
-    function showEmpty(title, message) {
-      el.emptyTitle.textContent = title;
-      el.emptyMessage.textContent = message;
-      el.emptyState.classList.remove("hidden");
-    }
-
-    function hideEmpty() {
-      el.emptyState.classList.add("hidden");
-    }
-
-    function renderTable() {
-      updateSummaryStats();
-      el.requestsBody.innerHTML = "";
-      const rows = getFilteredRequests();
-
-      if (rows.length === 0) {
-        showEmpty(
-          state.requests.length === 0 ? "No Redemption Requests" : "No Matching Requests",
-          state.requests.length === 0
-            ? "No Pending, Approved, or Rejected documents found in redemption_requests."
-            : "Try changing your search query or status filter."
-        );
+      if (filtered.length === 0) {
+        el.withdrawalsBody.appendChild(createEmptyRow(10, "No matching redemption requests found."));
         return;
       }
 
-      hideEmpty();
+      filtered.forEach((w) => {
+        const prof = state.profilesMap.get(w.userId);
+        const usr = state.users.find((u) => u.id === w.userId);
+        const userName = w.userName || prof?.displayName || "—";
+        const userEmail = w.userEmail || usr?.email || "—";
 
-      rows.forEach((req) => {
         const tr = document.createElement("tr");
-
-        const tdReqId = document.createElement("td");
-        tdReqId.className = "mono";
-        tdReqId.textContent = req.requestId;
-
-        const tdUid = document.createElement("td");
-        tdUid.className = "mono";
-        tdUid.textContent = req.userId || "—";
-
-        const tdName = document.createElement("td");
-        tdName.textContent = req.userName || "—";
-
-        const tdEmail = document.createElement("td");
-        tdEmail.textContent = req.userEmail || "—";
-
-        const tdAmount = document.createElement("td");
-        tdAmount.textContent = `₹${Number(req.requestedAmountInr || 0).toLocaleString()}`;
-
-        const tdCoins = document.createElement("td");
-        tdCoins.textContent = `${Number(req.deductedCoins || 0).toLocaleString()} Coins`;
-
-        const tdUpi = document.createElement("td");
-        tdUpi.className = "mono";
-        tdUpi.textContent = req.upiId;
-
-        const tdDate = document.createElement("td");
-        tdDate.textContent = formatDate(req.createdMs);
 
         const tdStatus = document.createElement("td");
         const badge = document.createElement("span");
-        badge.className = `badge badge-${req.status.toLowerCase()}`;
-        badge.textContent = formatStatusLabel(req.status);
+        badge.className = `badge ${w.status.toLowerCase()}`;
+        badge.textContent = w.status === "PENDING" ? "Pending" : (w.status === "APPROVED" ? "Approved" : "Rejected");
         tdStatus.appendChild(badge);
 
         const tdActions = document.createElement("td");
-        if (req.status === "PENDING") {
-          const isBusy = state.busyRequestIds.has(req.docId);
-          const actionRow = document.createElement("div");
-          actionRow.className = "action-row";
+        if (w.status === "PENDING") {
+          const busy = state.busyIds.has(w.docId);
+          const wrap = document.createElement("div");
+          wrap.className = "action-btns";
 
           const approveBtn = document.createElement("button");
           approveBtn.type = "button";
-          approveBtn.className = "btn btn-sm btn-approve";
-          approveBtn.textContent = isBusy ? "Working..." : "APPROVE";
-          approveBtn.disabled = isBusy;
-          approveBtn.addEventListener("click", () => openConfirmDialog(req, "APPROVE"));
+          approveBtn.className = "success";
+          approveBtn.textContent = busy ? "..." : "APPROVE";
+          approveBtn.disabled = busy;
+          approveBtn.addEventListener("click", () => openConfirm(w, "APPROVE"));
 
           const rejectBtn = document.createElement("button");
           rejectBtn.type = "button";
-          rejectBtn.className = "btn btn-sm btn-reject";
-          rejectBtn.textContent = isBusy ? "Working..." : "REJECT";
-          rejectBtn.disabled = isBusy;
-          rejectBtn.addEventListener("click", () => openConfirmDialog(req, "REJECT"));
+          rejectBtn.className = "danger";
+          rejectBtn.textContent = busy ? "..." : "REJECT";
+          rejectBtn.disabled = busy;
+          rejectBtn.addEventListener("click", () => openConfirm(w, "REJECT"));
 
-          actionRow.append(approveBtn, rejectBtn);
-          tdActions.appendChild(actionRow);
+          wrap.append(approveBtn, rejectBtn);
+          tdActions.appendChild(wrap);
         } else {
           const note = document.createElement("span");
-          note.className = "status-note";
-          note.textContent = req.status === "REJECTED" && req.refunded
-            ? `Refunded ${req.deductedCoins.toLocaleString()} coins`
+          note.style.color = "var(--text-muted)";
+          note.textContent = w.status === "REJECTED" && w.refunded
+            ? `Refunded ${w.deductedCoins.toLocaleString()} coins`
             : "Completed";
           tdActions.appendChild(note);
         }
 
         tr.append(
-          tdReqId,
-          tdUid,
-          tdName,
-          tdEmail,
-          tdAmount,
-          tdCoins,
-          tdUpi,
-          tdDate,
+          createCell(w.requestId, "mono"),
+          createCell(w.userId || "—", "mono"),
+          createCell(userName),
+          createCell(userEmail),
+          createCell(`₹${Number(w.requestedAmountInr || 0).toLocaleString()}`),
+          createCell(`${Number(w.deductedCoins || 0).toLocaleString()} Coins`),
+          createCell(w.upiId, "mono"),
+          createCell(formatDate(w.createdMs)),
           tdStatus,
           tdActions
         );
-        el.requestsBody.appendChild(tr);
+        el.withdrawalsBody.appendChild(tr);
       });
     }
 
-    function openConfirmDialog(req, actionType) {
-      if (!state.isVerifiedAdmin || !state.currentUser) {
-        showFeedback("Admin session is not verified.", "error");
-        return;
-      }
-      if (state.busyRequestIds.has(req.docId)) {
-        return;
-      }
+    function renderUsers() {
+      el.statUsers.textContent = String(state.users.length);
+      el.usersBody.innerHTML = "";
+      const q = state.userSearch.trim().toLowerCase();
 
-      state.pendingConfirmation = { req, actionType };
-
-      if (actionType === "APPROVE") {
-        el.confirmTitle.textContent = "Approve Redemption Request";
-        el.confirmDescription.textContent =
-          "Approving marks this request as Approved and records your admin UID and timestamp. No coins will be deducted again.";
-        el.confirmProceedBtn.textContent = "Confirm Approve";
-        el.confirmProceedBtn.className = "btn btn-approve";
-      } else {
-        el.confirmTitle.textContent = "Reject Request & Refund Coins";
-        el.confirmDescription.textContent =
-          "Rejecting marks this request as Rejected and atomically refunds the exact deducted coins back to the user's coin wallet once.";
-        el.confirmProceedBtn.textContent = "Confirm Reject & Refund";
-        el.confirmProceedBtn.className = "btn btn-reject";
-      }
-
-      el.confirmSummary.innerHTML = "";
-      const summaryRows = [
-        ["Request ID", req.requestId],
-        ["User ID", req.userId],
-        ["User", req.userName || req.userEmail || "—"],
-        ["UPI ID", req.upiId],
-        ["Amount", `₹${Number(req.requestedAmountInr || 0).toLocaleString()}`],
-        [
-          actionType === "REJECT" ? "Refund Coins" : "Deducted Coins",
-          `${Number(req.deductedCoins || 0).toLocaleString()} Coins`
-        ]
-      ];
-      summaryRows.forEach(([label, val]) => {
-        const line = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = `${label}: `;
-        const span = document.createElement("span");
-        span.textContent = val;
-        line.append(strong, span);
-        el.confirmSummary.appendChild(line);
+      const filtered = state.users.filter((u) => {
+        if (!q) return true;
+        const prof = state.profilesMap.get(u.id);
+        return (
+          u.id.toLowerCase().includes(q) ||
+          (u.email || "").toLowerCase().includes(q) ||
+          (prof?.displayName || "").toLowerCase().includes(q)
+        );
       });
 
-      el.confirmProceedBtn.disabled = false;
+      if (filtered.length === 0) {
+        el.usersBody.appendChild(createEmptyRow(6, "No users found."));
+        return;
+      }
+
+      filtered.slice(0, 150).forEach((u) => {
+        const prof = state.profilesMap.get(u.id);
+        const wallet = state.walletsMap.get(u.id);
+        const status = String(u.status || "active").toLowerCase();
+        const isSuspended = status === "suspended";
+
+        const tr = document.createElement("tr");
+
+        const tdIdentity = document.createElement("td");
+        const emailDiv = document.createElement("div");
+        emailDiv.textContent = u.email || "—";
+        const uidDiv = document.createElement("div");
+        uidDiv.className = "mono";
+        uidDiv.style.color = "var(--text-muted)";
+        uidDiv.textContent = u.id;
+        tdIdentity.append(emailDiv, uidDiv);
+
+        const tdStatus = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = `badge ${isSuspended ? "rejected" : "approved"}`;
+        badge.textContent = status.toUpperCase();
+        tdStatus.appendChild(badge);
+
+        const tdCtrl = document.createElement("td");
+        if (status === "active" || status === "suspended") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isSuspended ? "success" : "danger";
+          btn.textContent = isSuspended ? "Activate" : "Suspend";
+          btn.disabled = state.busyIds.has(u.id);
+          btn.addEventListener("click", () => toggleUserStatus(u.id, isSuspended ? "active" : "suspended"));
+          tdCtrl.appendChild(btn);
+        } else {
+          tdCtrl.textContent = "—";
+        }
+
+        tr.append(
+          tdIdentity,
+          createCell(prof?.displayName || "—"),
+          createCell(prof?.currentLevel ? `Level ${prof.currentLevel}` : "—"),
+          createCell(`${Number(wallet?.balance || 0).toLocaleString()} Coins`),
+          tdStatus,
+          tdCtrl
+        );
+        el.usersBody.appendChild(tr);
+      });
+    }
+
+    function renderReferrals() {
+      el.statReferrals.textContent = String(state.referrals.length);
+      el.referralsBody.innerHTML = "";
+
+      if (state.referrals.length === 0) {
+        el.referralsBody.appendChild(createEmptyRow(6, "No referral records found."));
+        return;
+      }
+
+      state.referrals.slice(0, 150).forEach((r) => {
+        const tr = document.createElement("tr");
+        const tdStatus = document.createElement("td");
+        const badge = document.createElement("span");
+        const st = String(r.status || "invited").toLowerCase();
+        badge.className = `badge ${st === "rewarded" ? "approved" : (st === "rejected" ? "rejected" : "neutral")}`;
+        badge.textContent = st;
+        tdStatus.appendChild(badge);
+
+        tr.append(
+          createCell(r.id, "mono"),
+          createCell(r.referrerUserId || "—", "mono"),
+          createCell(r.friendUserId || "—", "mono"),
+          createCell(r.referrerCode || "—", "mono"),
+          createCell(`${r.qualifyingCoins || 0} / ${r.qualifyingTarget || 50}`),
+          tdStatus
+        );
+        el.referralsBody.appendChild(tr);
+      });
+    }
+
+    function renderTransactions() {
+      el.transactionsBody.innerHTML = "";
+      if (state.transactions.length === 0) {
+        el.transactionsBody.appendChild(createEmptyRow(6, "No coin transactions found."));
+        return;
+      }
+
+      state.transactions.slice(0, 150).forEach((t) => {
+        const tr = document.createElement("tr");
+        tr.append(
+          createCell(t.id, "mono"),
+          createCell(t.userId || "—", "mono"),
+          createCell(t.source || "—"),
+          createCell(String(t.amount || 0)),
+          createCell(t.status || "—"),
+          createCell(formatDate(toMillis(t.timestamp)))
+        );
+        el.transactionsBody.appendChild(tr);
+      });
+    }
+
+    function renderNotificationsAndLogs() {
+      el.notifsBody.innerHTML = "";
+      if (state.notifications.length === 0) {
+        el.notifsBody.appendChild(createEmptyRow(5, "No notifications found."));
+      } else {
+        state.notifications.slice(0, 100).forEach((n) => {
+          const tr = document.createElement("tr");
+          tr.append(
+            createCell(n.userId || "—", "mono"),
+            createCell(n.title || "—"),
+            createCell(n.message || "—"),
+            createCell(n.category || "—"),
+            createCell(formatDate(toMillis(n.createdAt)))
+          );
+          el.notifsBody.appendChild(tr);
+        });
+      }
+
+      el.auditBody.innerHTML = "";
+      if (state.auditLogs.length === 0) {
+        el.auditBody.appendChild(createEmptyRow(4, "No admin activity logs found."));
+      } else {
+        state.auditLogs.slice(0, 100).forEach((l) => {
+          const tr = document.createElement("tr");
+          tr.append(
+            createCell(l.actorUserId || "—", "mono"),
+            createCell(l.action || "—"),
+            createCell(`${l.targetCollection || ""}/${l.targetId || ""}`, "mono"),
+            createCell(formatDate(toMillis(l.timestamp)))
+          );
+          el.auditBody.appendChild(tr);
+        });
+      }
+    }
+
+    function openConfirm(req, action) {
+      if (!state.isVerifiedAdmin || !state.currentUser || state.busyIds.has(req.docId)) return;
+      state.pendingConfirm = { req, action };
+
+      if (action === "APPROVE") {
+        el.confirmTitle.textContent = "Approve Redemption Request";
+        el.confirmDesc.textContent = "Updates status to Approved and records your admin UID and timestamp. No coins will be deducted again.";
+        el.confirmOkBtn.textContent = "Confirm Approve";
+        el.confirmOkBtn.className = "success";
+      } else {
+        el.confirmTitle.textContent = "Reject Request & Refund Coins";
+        el.confirmDesc.textContent = "Updates status to Rejected and atomically refunds the exact deducted coins once.";
+        el.confirmOkBtn.textContent = "Confirm Reject";
+        el.confirmOkBtn.className = "danger";
+      }
+
+      el.confirmMeta.innerHTML = "";
+      [
+        ["Request ID", req.requestId],
+        ["User ID", req.userId],
+        ["UPI ID", req.upiId],
+        ["Amount", `₹${Number(req.requestedAmountInr || 0).toLocaleString()}`],
+        ["Coins", `${Number(req.deductedCoins || 0).toLocaleString()} Coins`]
+      ].forEach(([k, v]) => {
+        const div = document.createElement("div");
+        const b = document.createElement("strong");
+        b.textContent = `${k}: `;
+        const s = document.createElement("span");
+        s.textContent = v;
+        div.append(b, s);
+        el.confirmMeta.appendChild(div);
+      });
+
+      el.confirmOkBtn.disabled = false;
       el.confirmCancelBtn.disabled = false;
       el.confirmModal.classList.remove("hidden");
     }
 
-    function closeConfirmDialog() {
-      state.pendingConfirmation = null;
+    function closeConfirm() {
+      state.pendingConfirm = null;
       el.confirmModal.classList.add("hidden");
     }
 
-    async function approveRedemptionRequest(req) {
+    async function runApprove(req) {
       const adminUid = state.currentUser.uid;
       const reqRef = doc(db, "redemption_requests", req.docId);
 
       await runTransaction(db, async (tx) => {
         const snap = await tx.get(reqRef);
-        if (!snap.exists()) {
-          throw new Error("Redemption request document no longer exists.");
-        }
-
+        if (!snap.exists()) throw new Error("Redemption request no longer exists.");
         const data = snap.data() || {};
-        if (normalizeStatus(data.status) !== "PENDING") {
-          throw new Error(`Request is already ${data.status || "processed"} and cannot be approved again.`);
+        if (normalizeWithdrawalStatus(data.status) !== "PENDING") {
+          throw new Error(`Request is already ${data.status}.`);
         }
         if (data.refunded === true) {
-          throw new Error("Request was already refunded and cannot be approved.");
+          throw new Error("Request was already refunded.");
         }
 
         tx.update(reqRef, {
@@ -1158,54 +1291,49 @@
       });
     }
 
-    async function rejectAndRefundRedemptionRequest(req) {
+    async function runRejectAndRefund(req) {
       const adminUid = state.currentUser.uid;
       const reqRef = doc(db, "redemption_requests", req.docId);
 
       await runTransaction(db, async (tx) => {
         const reqSnap = await tx.get(reqRef);
-        if (!reqSnap.exists()) {
-          throw new Error("Redemption request document no longer exists.");
-        }
-
+        if (!reqSnap.exists()) throw new Error("Redemption request no longer exists.");
         const reqData = reqSnap.data() || {};
-        if (normalizeStatus(reqData.status) !== "PENDING") {
-          throw new Error(`Request is already ${reqData.status || "processed"}. Duplicate refunds are blocked.`);
+        if (normalizeWithdrawalStatus(reqData.status) !== "PENDING") {
+          throw new Error(`Request is already ${reqData.status}. Duplicate refund blocked.`);
         }
         if (reqData.refunded === true) {
-          throw new Error("This request has already been refunded.");
+          throw new Error("Request was already refunded.");
         }
 
-        const targetUserId = String(reqData.userId || "").trim();
-        if (!targetUserId) {
-          throw new Error("Request is missing userId; cannot locate coin wallet.");
+        const userId = String(reqData.userId || "").trim();
+        if (!userId) throw new Error("Request is missing userId.");
+
+        const coins = extractDeductedCoins(reqData);
+        if (!Number.isInteger(coins) || coins <= 0) {
+          throw new Error("Invalid deducted coin amount; refund aborted.");
         }
 
-        const coinsToRefund = extractDeductedCoins(reqData);
-        if (!Number.isInteger(coinsToRefund) || coinsToRefund <= 0) {
-          throw new Error("Request has invalid deducted coin amount; refund aborted.");
-        }
-
-        const walletRef = doc(db, "coin_wallets", targetUserId);
+        const walletRef = doc(db, "coin_wallets", userId);
         const walletSnap = await tx.get(walletRef);
         if (!walletSnap.exists()) {
-          throw new Error(`Wallet coin_wallets/${targetUserId} does not exist; refund cannot be completed safely.`);
+          throw new Error(`coin_wallets/${userId} does not exist; cannot complete refund.`);
         }
 
         const walletData = walletSnap.data() || {};
         if (walletData.lastRefundRequestId === req.docId) {
-          throw new Error("Wallet already received a refund for this request ID.");
+          throw new Error("Refund already recorded on this wallet.");
         }
 
         const currentBalance = Number(walletData.balance);
         if (!Number.isInteger(currentBalance)) {
-          throw new Error("Wallet balance is invalid; refund aborted.");
+          throw new Error("Wallet balance is invalid.");
         }
 
         tx.update(reqRef, {
           status: "Rejected",
           refunded: true,
-          refundedCoins: coinsToRefund,
+          refundedCoins: coins,
           refundedAt: serverTimestamp(),
           reviewedByAdminId: adminUid,
           rejectedByAdminId: adminUid,
@@ -1215,203 +1343,259 @@
         });
 
         tx.update(walletRef, {
-          balance: currentBalance + coinsToRefund,
+          balance: currentBalance + coins,
           lastRefundRequestId: req.docId,
           updatedAt: serverTimestamp()
         });
       });
     }
 
-    async function handleConfirmedAction() {
-      if (!state.pendingConfirmation || !state.isVerifiedAdmin || !state.currentUser) {
-        return;
-      }
-
-      const { req, actionType } = state.pendingConfirmation;
-      if (state.busyRequestIds.has(req.docId)) {
-        return;
-      }
-
-      state.busyRequestIds.add(req.docId);
-      el.confirmProceedBtn.disabled = true;
-      el.confirmCancelBtn.disabled = true;
+    async function toggleUserStatus(uid, nextStatus) {
+      if (!state.isVerifiedAdmin || state.busyIds.has(uid)) return;
+      state.busyIds.add(uid);
+      renderUsers();
       clearFeedback();
-      renderTable();
-
       try {
-        setDashboardLoading(
-          true,
-          actionType === "APPROVE"
-            ? `Approving request ${req.requestId}...`
-            : `Rejecting request ${req.requestId} and refunding ${req.deductedCoins} coins...`
-        );
-
-        if (actionType === "APPROVE") {
-          await approveRedemptionRequest(req);
-          showFeedback(`Request ${req.requestId} approved successfully.`, "success");
-        } else {
-          await rejectAndRefundRedemptionRequest(req);
-          showFeedback(
-            `Request ${req.requestId} rejected and ${req.deductedCoins.toLocaleString()} coins refunded once to ${req.userId}.`,
-            "success"
-          );
-        }
-        closeConfirmDialog();
+        await updateDoc(doc(db, "users", uid), {
+          status: nextStatus,
+          updatedAt: serverTimestamp()
+        });
+        showFeedback(`User ${uid} status updated to ${nextStatus}.`, "success");
       } catch (err) {
-        closeConfirmDialog();
-        const msg = err && err.message ? err.message : "Transaction failed.";
-        showFeedback(`Action failed for ${req.requestId}: ${msg}`, "error");
+        showFeedback(`Failed to update user ${uid}: ${err?.message || "Permission denied"}`, "error");
       } finally {
-        state.busyRequestIds.delete(req.docId);
-        setDashboardLoading(false);
-        renderTable();
+        state.busyIds.delete(uid);
+        renderUsers();
       }
     }
 
-    function subscribeToRedemptionRequests() {
-      stopRequestsListener();
-      if (!state.isVerifiedAdmin) return;
+    function initDashboard() {
+      clearListeners();
+      setGlobalLoading(true, "Subscribing to Firestore collections...");
 
-      setDashboardLoading(true, "Connecting to Firestore redemption_requests...");
+      const onSnapError = (label) => (err) => {
+        setGlobalLoading(false);
+        showFeedback(`${label}: ${err?.message || "Permission denied"}`, "error");
+      };
 
-      state.unsubscribeRequests = onSnapshot(
-        collection(db, "redemption_requests"),
-        async (snapshot) => {
-          const items = [];
-          snapshot.forEach((docSnap) => {
-            const mapped = mapRequestDoc(docSnap.id, docSnap.data() || {});
-            if (mapped.status === "PENDING" || mapped.status === "APPROVED" || mapped.status === "REJECTED") {
-              items.push(mapped);
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "users"), (snap) => {
+          state.users = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) }));
+          renderUsers();
+          renderDashboardAndWithdrawals();
+        }, onSnapError("users"))
+      );
+
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "user_profiles"), (snap) => {
+          state.profilesMap.clear();
+          snap.forEach((d) => state.profilesMap.set(d.id, d.data() || {}));
+          renderUsers();
+          renderDashboardAndWithdrawals();
+        }, onSnapError("user_profiles"))
+      );
+
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "coin_wallets"), (snap) => {
+          state.walletsMap.clear();
+          snap.forEach((d) => state.walletsMap.set(d.id, d.data() || {}));
+          renderUsers();
+        }, onSnapError("coin_wallets"))
+      );
+
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "redemption_requests"), (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => {
+            const d = docSnap.data() || {};
+            const status = normalizeWithdrawalStatus(d.status);
+            if (status === "PENDING" || status === "APPROVED" || status === "REJECTED") {
+              list.push({
+                docId: docSnap.id,
+                requestId: String(d.requestId || docSnap.id),
+                userId: String(d.userId || ""),
+                userName: String(d.userDisplayName || d.userName || d.playerName || ""),
+                userEmail: String(d.userEmail || d.email || ""),
+                requestedAmountInr: extractAmountInr(d),
+                deductedCoins: extractDeductedCoins(d),
+                upiId: String(d.upiId || "—"),
+                createdMs: toMillis(d.createdAt) || toMillis(d.submittedAtEpochMs) || toMillis(d.updatedAt),
+                status,
+                refunded: d.refunded === true
+              });
             }
           });
+          list.sort((a, b) => b.createdMs - a.createdMs);
+          state.withdrawals = list;
+          setGlobalLoading(false);
+          renderDashboardAndWithdrawals();
+        }, onSnapError("redemption_requests"))
+      );
 
-          await enrichMissingUserMetadata(items);
-          items.sort((a, b) => b.createdMs - a.createdMs);
-          state.requests = items;
-          setDashboardLoading(false);
-          renderTable();
-        },
-        (error) => {
-          setDashboardLoading(false);
-          state.requests = [];
-          renderTable();
-          if (error && error.code === "permission-denied") {
-            showFeedback(
-              "Firestore read blocked by Security Rules. Publish the updated firestore.rules to database ai-studio-android-ballsort-ddcd9508-44c6-422a-b705-b78a77bd8bf0.",
-              "error"
-            );
-          } else {
-            showFeedback(
-              error && error.message ? error.message : "Failed to load redemption requests.",
-              "error"
-            );
-          }
-        }
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "referrals"), (snap) => {
+          state.referrals = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+            .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+          renderReferrals();
+        }, onSnapError("referrals"))
+      );
+
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "coin_transactions"), (snap) => {
+          state.transactions = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+            .sort((a, b) => toMillis(b.timestamp) - toMillis(a.timestamp));
+          renderTransactions();
+        }, onSnapError("coin_transactions"))
+      );
+
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "notifications"), (snap) => {
+          state.notifications = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+            .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+          renderNotificationsAndLogs();
+        }, onSnapError("notifications"))
+      );
+
+      state.unsubscribers.push(
+        onSnapshot(collection(db, "admin_activity_logs"), (snap) => {
+          state.auditLogs = snap.docs
+            .map((d) => ({ id: d.id, ...(d.data() || {}) }))
+            .sort((a, b) => toMillis(b.timestamp) - toMillis(a.timestamp));
+          renderNotificationsAndLogs();
+        }, onSnapError("admin_activity_logs"))
       );
     }
 
     onAuthStateChanged(auth, async (user) => {
-      stopRequestsListener();
+      clearListeners();
       state.currentUser = user;
       state.isVerifiedAdmin = false;
-      state.requests = [];
       clearFeedback();
 
       if (!user) {
-        setAuthLoading(false);
+        setAuthBusy(false);
         el.appScreen.classList.add("hidden");
         el.authScreen.classList.remove("hidden");
         return;
       }
 
-      setAuthLoading(true, `Verifying admin_users/${user.uid}...`);
+      setAuthBusy(true, `Checking admin_users/${user.uid}...`);
 
       try {
         const adminSnap = await getDoc(doc(db, "admin_users", user.uid));
         if (!adminSnap.exists()) {
           await signOut(auth);
-          setAuthLoading(false);
+          setAuthBusy(false);
           el.appScreen.classList.add("hidden");
           el.authScreen.classList.remove("hidden");
-          showAuthError(`Access denied: UID ${user.uid} is not listed in admin_users.`);
+          el.authError.textContent = `Access denied: UID ${user.uid} is not listed in admin_users.`;
           return;
         }
 
-        clearAuthError();
-        setAuthLoading(false);
+        el.authError.textContent = "";
+        setAuthBusy(false);
         state.isVerifiedAdmin = true;
-        el.adminBadge.textContent = `Admin: ${user.email || user.uid}`;
+        el.adminEmailLabel.textContent = user.email || user.uid;
         el.authScreen.classList.add("hidden");
         el.appScreen.classList.remove("hidden");
-        subscribeToRedemptionRequests();
+        initDashboard();
       } catch (err) {
         await signOut(auth);
-        setAuthLoading(false);
+        setAuthBusy(false);
         el.appScreen.classList.add("hidden");
         el.authScreen.classList.remove("hidden");
-        showAuthError(
-          `Admin verification failed for ${user.uid}: ${err && err.message ? err.message : "Permission denied"}`
-        );
+        el.authError.textContent = `Verification failed: ${err?.message || "Permission denied"}`;
       }
     });
 
     el.loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      clearAuthError();
-      setAuthLoading(true, "Signing in with Email...");
+      el.authError.textContent = "";
+      setAuthBusy(true, "Signing in...");
       try {
-        await signInWithEmailAndPassword(
-          auth,
-          el.emailInput.value.trim(),
-          el.passwordInput.value
-        );
+        await signInWithEmailAndPassword(auth, el.email.value.trim(), el.password.value);
       } catch (err) {
-        setAuthLoading(false);
-        showAuthError(err && err.message ? err.message : "Email sign-in failed.");
+        setAuthBusy(false);
+        el.authError.textContent = err?.message || "Login failed.";
       }
     });
 
     el.googleLoginBtn.addEventListener("click", async () => {
-      clearAuthError();
-      setAuthLoading(true, "Signing in with Google...");
+      el.authError.textContent = "";
+      setAuthBusy(true, "Signing in with Google...");
       try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
+        await signInWithPopup(auth, new GoogleAuthProvider());
       } catch (err) {
-        setAuthLoading(false);
-        showAuthError(err && err.message ? err.message : "Google sign-in failed.");
+        setAuthBusy(false);
+        el.authError.textContent = err?.message || "Google sign-in failed.";
       }
     });
 
-    el.signOutBtn.addEventListener("click", () => signOut(auth));
+    el.logoutBtn.addEventListener("click", () => signOut(auth));
 
-    el.refreshBtn.addEventListener("click", () => {
-      if (state.isVerifiedAdmin) {
-        clearFeedback();
-        subscribeToRedemptionRequests();
-      }
+    document.querySelectorAll(".nav-item[data-tab]").forEach((item) => {
+      item.addEventListener("click", () => switchTab(item.getAttribute("data-tab")));
     });
 
-    el.searchInput.addEventListener("input", (e) => {
-      state.searchQuery = e.target.value || "";
-      renderTable();
-    });
+    el.gotoWithdrawalsBtn.addEventListener("click", () => switchTab("withdrawals"));
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.activeFilter = btn.getAttribute("data-filter") || "ALL";
-        renderTable();
+    document.querySelectorAll("#withdrawal-filters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#withdrawal-filters .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        state.withdrawalFilter = pill.getAttribute("data-filter") || "ALL";
+        renderDashboardAndWithdrawals();
       });
     });
 
-    el.confirmCancelBtn.addEventListener("click", closeConfirmDialog);
-    el.confirmProceedBtn.addEventListener("click", handleConfirmedAction);
+    el.withdrawalsSearch.addEventListener("input", (e) => {
+      state.withdrawalSearch = e.target.value || "";
+      renderDashboardAndWithdrawals();
+    });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !el.confirmModal.classList.contains("hidden") && !el.confirmProceedBtn.disabled) {
-        closeConfirmDialog();
+    el.usersSearch.addEventListener("input", (e) => {
+      state.userSearch = e.target.value || "";
+      renderUsers();
+    });
+
+    el.confirmCancelBtn.addEventListener("click", closeConfirm);
+
+    el.confirmOkBtn.addEventListener("click", async () => {
+      if (!state.pendingConfirm || !state.isVerifiedAdmin) return;
+      const { req, action } = state.pendingConfirm;
+      if (state.busyIds.has(req.docId)) return;
+
+      state.busyIds.add(req.docId);
+      el.confirmOkBtn.disabled = true;
+      el.confirmCancelBtn.disabled = true;
+      clearFeedback();
+      renderDashboardAndWithdrawals();
+
+      try {
+        setGlobalLoading(
+          true,
+          action === "APPROVE"
+            ? `Approving ${req.requestId}...`
+            : `Rejecting ${req.requestId} & refunding ${req.deductedCoins} coins...`
+        );
+        if (action === "APPROVE") {
+          await runApprove(req);
+          showFeedback(`Request ${req.requestId} approved successfully.`, "success");
+        } else {
+          await runRejectAndRefund(req);
+          showFeedback(`Request ${req.requestId} rejected and ${req.deductedCoins.toLocaleString()} coins refunded once.`, "success");
+        }
+        closeConfirm();
+      } catch (err) {
+        closeConfirm();
+        showFeedback(`Action failed: ${err?.message || "Transaction aborted."}`, "error");
+      } finally {
+        state.busyIds.delete(req.docId);
+        setGlobalLoading(false);
+        renderDashboardAndWithdrawals();
       }
     });
   </script>
