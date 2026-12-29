@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BallSort and Earn Money — Admin Panel</title>
+  <!-- Firebase Web SDK (Authentication ONLY — no Firestore client writes or Admin SDK secrets) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <style>
+    :root {
+      --bg: #12101e;
+      --surface: #1e1b2e;
+      --surface-alt: #27233b;
+      --border: rgba(255, 255, 255, 0.1);
+      --primary: #7b3fe4;
+      --primary-hover: #6930cf;
+      --accent: #f4b400;
+      --text: #ffffff;
+      --text-muted: #a9a4bd;
+      --pending-bg: #f59e0b;
+      --pending-ink: #1a1200;
+      --approved-bg: #3b82f6;
+      --paid-bg: #00bfa5;
+      --rejected-bg: #f44336;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(123, 63, 228, 0.22), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* Auth Screen */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .brand-title {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+    }
+    .brand-sub {
+      margin: 0 0 22px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Main Layout */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), #5b2fc2);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(91, 47, 194, 0.3);
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .topbar p {
+      margin: 4px 0 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .admin-pill {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Card & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Inputs & Buttons */
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--primary); }
+    .search-input {
+      width: 240px;
+      margin-bottom: 0;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    button:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.btn-gold { background: var(--accent); color: #1f1400; }
+    button.btn-gold:hover:not(:disabled) { background: #e0a600; }
+    button.btn-ghost { background: var(--surface-alt); border: 1px solid var(--border); }
+    button.btn-filter { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); padding: 7px 12px; font-size: 12.5px; }
+    button.btn-filter.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.btn-approve { background: #2563eb; padding: 6px 11px; font-size: 12px; }
+    button.btn-reject { background: var(--rejected-bg); padding: 6px 11px; font-size: 12px; }
+    button.btn-paid { background: var(--paid-bg); color: #052822; padding: 6px 11px; font-size: 12px; }
+    button.btn-copy { background: rgba(255, 255, 255, 0.08); padding: 4px 8px; font-size: 11px; margin-left: 6px; }
+
+    .status-msg {
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(123, 63, 228, 0.18);
+      border: 1px solid rgba(123, 63, 228, 0.45);
+    }
+    .status-msg.error {
+      background: rgba(244, 67, 54, 0.16);
+      border-color: rgba(244, 67, 54, 0.45);
+      color: #ffb4ae;
+    }
+    .status-msg.success {
+      background: rgba(0, 191, 165, 0.16);
+      border-color: rgba(0, 191, 165, 0.45);
+      color: #8bf5e5;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+    th {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .mono {
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .amount-cell { font-weight: 800; color: var(--accent); }
+    .actions-cell { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .badge.pending { background: var(--pending-bg); color: var(--pending-ink); }
+    .badge.approved { background: var(--approved-bg); color: #fff; }
+    .badge.paid { background: var(--paid-bg); color: #052822; }
+    .badge.rejected { background: var(--rejected-bg); color: #fff; }
+
+    .empty-box {
+      text-align: center;
+      padding: 32px 12px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .divider {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin: 12px 0;
+    }
+
+    /* Mobile Responsive Cards */
+    @media (max-width: 780px) {
+      .search-input { width: 100%; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 0;
+        text-align: right;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        color: var(--text-muted);
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-align: left;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTH SCREEN (No public self-registration) -->
+  <div id="auth-screen" class="auth-wrap">
+    <div class="auth-card">
+      <h2 class="brand-title">BallSort and Earn Money</h2>
+      <p class="brand-sub">Authorized Admin Redemption Panel</p>
+
+      <button type="button" id="google-login-btn" class="btn-gold" style="width: 100%;">
+        Sign In with Google
+      </button>
+
+      <div class="divider">or sign in with admin email</div>
+
+      <form id="email-login-form">
+        <input type="email" id="email" placeholder="Admin Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit" style="width: 100%;">Login</button>
+      </form>
+
+      <p id="auth-error" style="color: #ffb4ae; font-size: 13px; text-align: center; margin: 12px 0 0 0;"></p>
+    </div>
+  </div>
+
+  <!-- REDEMPTION PANEL -->
+  <div id="app-screen" class="app-shell hidden">
+    <header class="topbar">
+      <div>
+        <h1>BallSort and Earn Money — Redemptions</h1>
+        <p>Pending &amp; Approved lock new requests • Reject refunds once • Paid unlocks next request</p>
+      </div>
+      <div class="topbar-right">
+        <span id="admin-label" class="admin-pill">Verifying...</span>
+        <button type="button" id="logout-btn" class="btn-ghost">Logout</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-msg hidden"></div>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button type="button" class="btn-filter active" data-filter="ALL">All</button>
+          <button type="button" class="btn-filter" data-filter="PENDING">Pending</button>
+          <button type="button" class="btn-filter" data-filter="APPROVED">Approved</button>
+          <button type="button" class="btn-filter" data-filter="PAID">Paid</button>
+          <button type="button" class="btn-filter" data-filter="REJECTED">Rejected</button>
+        </div>
+        <div class="toolbar-right">
+          <input type="search" id="search-input" class="search-input" placeholder="Search Firebase UID or UPI ID..." />
+          <button type="button" id="refresh-btn" class="btn-ghost">Refresh</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Firebase UID</th>
+              <th>Requested Coins</th>
+              <th>Amount (INR)</th>
+              <th>UPI ID</th>
+              <th>Request Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="requests-body"></tbody>
+        </table>
+        <div id="empty-box" class="empty-box hidden">No redemption requests found.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. Registered Firebase Web App Configuration (gen-lang-client-0323480520)
+      var firebaseConfig = {
+        apiKey: "AIzaSyAk_Y3MY7rnZfMEnZKKI216ds463cUVutY",
+        authDomain: "gen-lang-client-0323480520.firebaseapp.com",
+        projectId: "gen-lang-client-0323480520",
+        storageBucket: "gen-lang-client-0323480520.firebasestorage.app",
+        messagingSenderId: "433775654242",
+        appId: "1:433775654242:web:af680c0e07f01f8dce83b"
+      };
+
+      // 2. Existing Render Backend & Required Admin Endpoints
+      var API_BASE_URL = "https://ballsort-wallet-api.onrender.com";
+      var RENDER_ADMIN_ENDPOINTS = {
+        verifyAdmin: "/api/admin/me",                                  // GET    -> verifies admin_users/{uid}
+        listRedemptions: "/api/admin/redemptions",                     // GET    -> returns redemption_requests list
+        updateStatus: function (requestId) {                           // POST   -> APPROVE | REJECT (refund once) | MARK_PAID
+          return "/api/admin/redemptions/" + encodeURIComponent(requestId) + "/status";
+        }
+      };
+      var TIMEOUT_MS = 60000; // 60s for Render free-tier cold start
+
+      var state = {
+        user: null,
+        isAdmin: false,
+        requests: [],
+        filter: "ALL",
+        search: "",
+        busyId: null
+      };
+
+      var authScreen = document.getElementById("auth-screen");
+      var appScreen = document.getElementById("app-screen");
+      var authError = document.getElementById("auth-error");
+      var adminLabel = document.getElementById("admin-label");
+      var statusBanner = document.getElementById("status-banner");
+      var requestsBody = document.getElementById("requests-body");
+      var emptyBox = document.getElementById("empty-box");
+      var refreshBtn = document.getElementById("refresh-btn");
+
+      function showBanner(msg, type) {
+        if (!msg) {
+          statusBanner.classList.add("hidden");
+          statusBanner.textContent = "";
+          return;
+        }
+        statusBanner.className = "status-msg" + (type ? " " + type : "");
+        statusBanner.textContent = msg;
+      }
+
+      function normalizeStatus(raw) {
+        var s = String(raw || "PENDING").trim().toUpperCase();
+        return (s === "APPROVED" || s === "PAID" || s === "REJECTED") ? s : "PENDING";
+      }
+
+      function formatDate(val) {
+        if (!val) return "—";
+        var d = new Date(val);
+        if (isNaN(d.getTime())) return "—";
+        return d.toLocaleString("en-IN", {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        });
+      }
+
+      async function callBackend(path, method, bodyObj) {
+        if (!state.user) throw new Error("Not authenticated.");
+        var token = await state.user.getIdToken(false);
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+
+        try {
+          var headers = { "Authorization": "Bearer " + token, "Accept": "application/json" };
+          var opts = { method: method || "GET", headers: headers, signal: controller.signal };
+          if (bodyObj) {
+            headers["Content-Type"] = "application/json";
+            opts.body = JSON.stringify(bodyObj);
+          }
+
+          var res = await fetch(API_BASE_URL + path, opts);
+          var text = await res.text();
+          var data = {};
+          try { data = text ? JSON.parse(text) : {}; } catch (_) { data = {}; }
+
+          if (!res.ok) {
+            var err = new Error(data.error || data.message || ("HTTP " + res.status));
+            err.status = res.status;
+            throw err;
+          }
+          return data;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            throw new Error("Request timed out (60s). Render free server may be waking up—click Refresh.");
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function verifyAdminAndLoad() {
+        adminLabel.textContent = "Verifying admin...";
+        showBanner("Checking admin permissions on Render backend...", "");
+
+        try {
+          var check = await callBackend(RENDER_ADMIN_ENDPOINTS.verifyAdmin, "GET");
+          if (!check || check.isAdmin !== true) {
+            throw new Error("Account is not in admin_users.");
+          }
+          state.isAdmin = true;
+          adminLabel.textContent = "Admin • " + (state.user.email || state.user.uid);
+          await loadRequests();
+        } catch (err) {
+          state.isAdmin = false;
+          state.requests = [];
+          renderTable();
+          adminLabel.textContent = "Access Denied";
+          if (err.status === 404) {
+            showBanner(
+              "Missing Render endpoint GET " + RENDER_ADMIN_ENDPOINTS.verifyAdmin + " (HTTP 404). Implement it on Render first.",
+              "error"
+            );
+          } else if (err.status === 403) {
+            showBanner("Unauthorized: UID " + state.user.uid + " is not listed in admin_users.", "error");
+          } else {
+            showBanner("Backend error: " + err.message, "error");
+          }
+        }
+      }
+
+      async function loadRequests() {
+        if (!state.isAdmin) return;
+        refreshBtn.disabled = true;
+        showBanner("Loading redemption requests...", "");
+
+        try {
+          var data = await callBackend(RENDER_ADMIN_ENDPOINTS.listRedemptions, "GET");
+          var list = Array.isArray(data.requests) ? data.requests : [];
+          state.requests = list.map(function (r) {
+            return {
+              requestId: String(r.requestId || r.id || ""),
+              userId: String(r.userId || r.uid || ""),
+              requestedCoins: Number(r.requestedCoins || r.eligiblePointsReserved || 0),
+              requestedAmountInr: Number(r.requestedAmountInr || r.amountInr || 0),
+              upiId: String(r.upiId || ""),
+              status: normalizeStatus(r.status),
+              createdAtMs: r.createdAtMs || r.submittedAtEpochMs || r.createdAt || 0
+            };
+          });
+          showBanner("", "");
+          renderTable();
+        } catch (err) {
+          state.requests = [];
+          renderTable();
+          if (err.status === 404) {
+            showBanner(
+              "Missing Render endpoint GET " + RENDER_ADMIN_ENDPOINTS.listRedemptions + " (HTTP 404).",
+              "error"
+            );
+          } else {
+            showBanner("Could not load requests: " + err.message, "error");
+          }
+        } finally {
+          refreshBtn.disabled = false;
+        }
+      }
+
+      async function updateStatus(req, action) {
+        if (!state.isAdmin || state.busyId) return;
+
+        var payload = { action: action };
+        if (action === "APPROVE") {
+          if (!confirm("Approve request for UID " + req.userId + " (₹" + req.requestedAmountInr + ")?\nActive lock remains until Paid.")) return;
+        } else if (action === "REJECT") {
+          if (!confirm("Reject request and refund " + req.requestedCoins.toLocaleString() + " coins to UID " + req.userId + " exactly once?")) return;
+        } else if (action === "MARK_PAID") {
+          var utr = prompt("Confirm manual PhonePe/UPI payment of ₹" + req.requestedAmountInr + " to " + req.upiId + " is complete.\nOptional UTR / Payment Ref:", "");
+          if (utr === null) return;
+          if (utr.trim()) payload.paymentReference = utr.trim();
+        }
+
+        state.busyId = req.requestId;
+        renderTable();
+        showBanner("Updating status on backend...", "");
+
+        try {
+          await callBackend(RENDER_ADMIN_ENDPOINTS.updateStatus(req.requestId), "POST", payload);
+          showBanner("Request updated (" + action + ").", "success");
+          await loadRequests();
+        } catch (err) {
+          showBanner("Update failed: " + err.message, "error");
+        } finally {
+          state.busyId = null;
+          renderTable();
+        }
+      }
+
+      function makeCopyBtn(text) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-copy";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "Copied";
+              setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+            }).catch(function () {});
+          }
+        });
+        return btn;
+      }
+
+      function renderTable() {
+        var q = state.search.trim().toLowerCase();
+        var rows = state.requests.filter(function (r) {
+          if (state.filter !== "ALL" && r.status !== state.filter) return false;
+          if (!q) return true;
+          return r.userId.toLowerCase().indexOf(q) !== -1 || r.upiId.toLowerCase().indexOf(q) !== -1;
+        });
+
+        requestsBody.innerHTML = "";
+        if (rows.length === 0) {
+          emptyBox.classList.remove("hidden");
+          return;
+        }
+        emptyBox.classList.add("hidden");
+
+        rows.forEach(function (req) {
+          var tr = document.createElement("tr");
+          var busy = state.busyId === req.requestId;
+
+          var tdUid = document.createElement("td");
+          tdUid.setAttribute("data-label", "Firebase UID");
+          var uidSpan = document.createElement("span");
+          uidSpan.className = "mono";
+          uidSpan.textContent = req.userId || "—";
+          tdUid.appendChild(uidSpan);
+          if (req.userId) tdUid.appendChild(makeCopyBtn(req.userId));
+
+          var tdCoins = document.createElement("td");
+          tdCoins.setAttribute("data-label", "Requested Coins");
+          tdCoins.textContent = req.requestedCoins.toLocaleString();
+
+          var tdAmount = document.createElement("td");
+          tdAmount.setAttribute("data-label", "Amount (INR)");
+          tdAmount.className = "amount-cell";
+          tdAmount.textContent = "₹" + req.requestedAmountInr.toLocaleString();
+
+          var tdUpi = document.createElement("td");
+          tdUpi.setAttribute("data-label", "UPI ID");
+          var upiSpan = document.createElement("span");
+          upiSpan.className = "mono";
+          upiSpan.textContent = req.upiId || "—";
+          tdUpi.appendChild(upiSpan);
+          if (req.upiId) tdUpi.appendChild(makeCopyBtn(req.upiId));
+
+          var tdDate = document.createElement("td");
+          tdDate.setAttribute("data-label", "Request Date");
+          tdDate.textContent = formatDate(req.createdAtMs);
+
+          var tdStatus = document.createElement("td");
+          tdStatus.setAttribute("data-label", "Status");
+          var badge = document.createElement("span");
+          badge.className = "badge " + req.status.toLowerCase();
+          badge.textContent = req.status;
+          tdStatus.appendChild(badge);
+
+          var tdActions = document.createElement("td");
+          tdActions.setAttribute("data-label", "Actions");
+          var wrap = document.createElement("div");
+          wrap.className = "actions-cell";
+
+          if (req.status === "PENDING") {
+            var appBtn = document.createElement("button");
+            appBtn.type = "button";
+            appBtn.className = "btn-approve";
+            appBtn.textContent = "Approve";
+            appBtn.disabled = busy;
+            appBtn.addEventListener("click", function () { updateStatus(req, "APPROVE"); });
+
+            var rejBtn = document.createElement("button");
+            rejBtn.type = "button";
+            rejBtn.className = "btn-reject";
+            rejBtn.textContent = "Reject";
+            rejBtn.disabled = busy;
+            rejBtn.addEventListener("click", function () { updateStatus(req, "REJECT"); });
+
+            wrap.append(appBtn, rejBtn);
+          } else if (req.status === "APPROVED") {
+            var paidBtn = document.createElement("button");
+            paidBtn.type = "button";
+            paidBtn.className = "btn-paid";
+            paidBtn.textContent = "Mark as Paid";
+            paidBtn.disabled = busy;
+            paidBtn.addEventListener("click", function () { updateStatus(req, "MARK_PAID"); });
+            wrap.appendChild(paidBtn);
+          } else {
+            var done = document.createElement("span");
+            done.style.color = "#a9a4bd";
+            done.style.fontSize = "12px";
+            done.textContent = req.status === "PAID" ? "Paid (Unlocked)" : "Rejected (Refunded)";
+            wrap.appendChild(done);
+          }
+
+          tdActions.appendChild(wrap);
+          tr.append(tdUid, tdCoins, tdAmount, tdUpi, tdDate, tdStatus, tdActions);
+          requestsBody.appendChild(tr);
+        });
+      }
+
+      firebase.initializeApp(firebaseConfig);
+      var auth = firebase.auth();
+
+      document.getElementById("google-login-btn").addEventListener("click", function () {
+        authError.textContent = "";
+        auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (err) {
+          authError.textContent = err.message;
+        });
+      });
+
+      document.getElementById("email-login-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        authError.textContent = "";
+        auth.signInWithEmailAndPassword(
+          document.getElementById("email").value.trim(),
+          document.getElementById("password").value
+        ).catch(function (err) {
+          authError.textContent = err.message;
+        });
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", function () { auth.signOut(); });
+      refreshBtn.addEventListener("click", loadRequests);
+      document.getElementById("search-input").addEventListener("input", function (e) {
+        state.search = e.target.value || "";
+        renderTable();
+      });
+
+      document.querySelectorAll(".btn-filter").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".btn-filter").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.filter = btn.getAttribute("data-filter") || "ALL";
+          renderTable();
+        });
+      });
+
+      auth.onAuthStateChanged(function (user) {
+        state.user = user;
+        state.isAdmin = false;
+        state.requests = [];
+        renderTable();
+
+        if (user) {
+          authScreen.classList.add("hidden");
+          appScreen.classList.remove("hidden");
+          verifyAdminAndLoad();
+        } else {
+          authScreen.classList.remove("hidden");
+          appScreen.classList.add("hidden");
+          showBanner("", "");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
